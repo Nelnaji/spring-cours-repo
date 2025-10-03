@@ -1,0 +1,22 @@
+# Attention n'oubliez pas de modifier ce fichier pour votre environnement
+spring:
+    application:
+        name: CorrectionExercicesSpring
+
+    datasource:
+        url: jdbc:postgresql://localhost:5432/bibliotheque_db
+        username: postgres
+        password: WebA=2025
+        driver-class-name: org.postgresql.Driver
+
+    jpa:
+        hibernate:
+            ddl-auto: create # Attention mettez en update si vous devez modifiez des choses
+        #show-sql: true
+        properties:
+            hibernate:
+            # dialect: org.hibernate.dialect.PostgreSQLDialect
+            # format_sql: true
+
+server:
+    port: 8081 # Changez si nécessaire
