@@ -1,5 +1,6 @@
 package be.nel.naji.correctionbibliotheque.dl.entity;
 
+import be.nel.naji.correctionbibliotheque.dl.enums.StatutMembre;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Data;
@@ -34,8 +35,8 @@ public class Membre {
     @Column(name = "date_inscription")
     private LocalDate dateInscription;
 
-    @Column(length = 255)
-    private String statut;
+    @Enumerated(EnumType.STRING)
+    private StatutMembre statut;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "bibliotheques_id")
@@ -43,7 +44,7 @@ public class Membre {
 
     // Constructeur sans l'ID - inclut bibliotheque car logique métier
     public Membre(String nom, String prenom, String email, LocalDate dateInscription,
-                  String statut, Bibliotheque bibliotheque) {
+                  StatutMembre statut, Bibliotheque bibliotheque) {
         this.nom = nom;
         this.prenom = prenom;
         this.email = email;

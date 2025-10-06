@@ -2,14 +2,19 @@ package be.nel.naji.correctionbibliotheque.dal.repository;
 
 
 import be.nel.naji.correctionbibliotheque.dl.entity.Membre;
+import be.nel.naji.correctionbibliotheque.dl.enums.StatutMembre;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 @Repository
 public interface MembreRepository extends JpaRepository<Membre, UUID> {
+
+
+    Optional<Membre> findById(UUID id);
 
     // Recherche par email
     Optional<Membre> findByEmail(String email);
@@ -18,10 +23,10 @@ public interface MembreRepository extends JpaRepository<Membre, UUID> {
     Optional<Membre> findByEmailIgnoreCase(String email);
 
     // Recherche par statut
-    List<Membre> findByStatut(String statut);
+    List<Membre> findByStatut(StatutMembre statut);
 
     // Recherche par plusieurs statuts (IN)
-    List<Membre> findByStatutIn(List<String> statuts);
+    List<Membre> findByStatutIn(List<StatutMembre> statuts);
 
     // Recherche par bibliothèque (via relation)
     List<Membre> findByBibliotheque_Id(UUID bibliothequeId);
@@ -38,4 +43,10 @@ public interface MembreRepository extends JpaRepository<Membre, UUID> {
     // Recherche par email contenant (insensible à la casse)
     List<Membre> findByEmailContainingIgnoreCase(String email);
 
+    boolean existsByEmail(String email);
+
+    boolean existsByEmailIgnoreCase(String email);
+
 }
+
+

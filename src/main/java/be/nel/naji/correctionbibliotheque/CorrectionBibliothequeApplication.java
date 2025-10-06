@@ -8,6 +8,7 @@ import be.nel.naji.correctionbibliotheque.dl.entity.Auteur;
 import be.nel.naji.correctionbibliotheque.dl.entity.Bibliotheque;
 import be.nel.naji.correctionbibliotheque.dl.entity.Livre;
 import be.nel.naji.correctionbibliotheque.dl.entity.Membre;
+import be.nel.naji.correctionbibliotheque.dl.enums.StatutMembre;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -113,9 +114,9 @@ public class CorrectionBibliothequeApplication {
 
             // Créer des membres
             Membre jean = new Membre("Dupont", "Jean", "jean@email.com",
-                    LocalDate.now(), "ACTIF", koekelberg);
+                    LocalDate.now(), StatutMembre.ACTIF, koekelberg);
             Membre sophie = new Membre("Martin", "Sophie", "sophie@email.com",
-                    LocalDate.now(), "SUSPENDU", koekelberg);
+                    LocalDate.now(), StatutMembre.SUSPENDU, koekelberg);
 
             membreService.creerMembre(jean);
             membreService.creerMembre(sophie);
