@@ -44,17 +44,12 @@ public class LivreService {
         return livreRepository.findByNbPagesGreaterThan(nbPagesMin);
     }
 
-    public List<Livre> trouverParLangueEtNbPages(String langue, Integer nbPagesMin) {
-        return livreRepository.findByLangueAndNbPagesGreaterThan(langue, nbPagesMin);
-    }
 
     public List<Livre> trouverLivresParAuteur(UUID auteurId) {
         return livreRepository.findByAuteur_Id(auteurId);
     }
 
-    public List<Livre> trouverLivresParBibliotheque(UUID bibliothequeId) {
-        return livreRepository.findByBibliotheque_Id(bibliothequeId);
-    }
+
 
     public List<Livre> trouverLivresParVille(String ville) {
         return livreRepository.findByBibliotheque_VilleIgnoreCase(ville);

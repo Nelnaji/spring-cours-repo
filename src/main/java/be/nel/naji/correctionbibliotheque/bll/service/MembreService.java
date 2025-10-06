@@ -16,8 +16,8 @@ public class MembreService {
 
     private final MembreRepository membreRepository;
 
-    public Membre creerMembre(Membre membre) {
-        return membreRepository.save(membre);
+    public void creerMembre(Membre membre) {
+        membreRepository.save(membre);
     }
 
     public Optional<Membre> trouverParId(UUID id) {
@@ -47,4 +47,6 @@ public class MembreService {
     public List<Membre> trouverMembresParVille(String ville) {
         return membreRepository.findByBibliotheque_VilleIgnoreCase(ville);
     }
+
+
 }

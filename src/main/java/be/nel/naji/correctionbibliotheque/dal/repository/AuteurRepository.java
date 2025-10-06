@@ -22,5 +22,5 @@ public interface AuteurRepository extends JpaRepository<Auteur, UUID> {
     List<Auteur> findByPrenomContainingIgnoreCase(String prenom);
 
     // Recherche par nom OU prénom contenant (insensible à la casse)
-    List<Auteur> findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCase(String nom, String prenom);
+    List<Auteur> findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCase(String partieNom, String partiePrenom);
 }

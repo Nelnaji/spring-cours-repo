@@ -1,5 +1,7 @@
 # Attention n'oubliez pas de modifier ce fichier pour votre environnement
 spring:
+    messages:
+        encoding: utf-8
     application:
         name: CorrectionExercicesSpring
 
@@ -19,4 +21,4 @@ spring:
             # format_sql: true
 
 server:
-    port: 8081 # Changez si nécessaire
+    port: 8081 # Changez si nÃ©cessaire

@@ -37,4 +37,5 @@ public interface MembreRepository extends JpaRepository<Membre, UUID> {
 
     // Recherche par email contenant (insensible à la casse)
     List<Membre> findByEmailContainingIgnoreCase(String email);
+
 }

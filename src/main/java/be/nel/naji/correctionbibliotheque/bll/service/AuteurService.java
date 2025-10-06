@@ -3,6 +3,7 @@ package be.nel.naji.correctionbibliotheque.bll.service;
 
 import be.nel.naji.correctionbibliotheque.dal.repository.AuteurRepository;
 import be.nel.naji.correctionbibliotheque.dl.entity.Auteur;
+import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,11 +12,12 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor // Génère un constructeur avec tous les champs final pour l'injection de dépendances
 @Transactional
+@RequiredArgsConstructor
 public class AuteurService {
 
     private final AuteurRepository auteurRepository;
+
 
     public Auteur creerAuteur(Auteur auteur) {
         return auteurRepository.save(auteur);
@@ -40,4 +42,5 @@ public class AuteurService {
     public List<Auteur> rechercherParNomOuPrenom(String searchTerm) {
         return auteurRepository.findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCase(searchTerm, searchTerm);
     }
+
 }
